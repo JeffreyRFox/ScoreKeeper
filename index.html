@@ -1,0 +1,68 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>ScoreKeeper</title>
+  <meta name="viewport" content="user-scalable=no, width=device-width" /><style type="text/css">
+      body { padding: 0px; }
+#Button0
+{
+         padding:0px;
+         width:140px;
+         height:140px;
+         background-color:#FFFFCC;
+         font-family:Times New Roman;
+         font-size:36pt;
+         text-align:center;
+         border-style:groove;
+         -webkit-border-top-left-radius:70px;
+         -webkit-border-top-right-radius:70px;
+         -webkit-border-bottom-left-radius:70px;
+         -webkit-border-bottom-right-radius:70px;
+         border-top-left-radius:70px;
+         border-top-right-radius:70px;
+         border-bottom-left-radius:70px;
+         border-bottom-right-radius:70px;
+         float:left;
+      }
+#Button1
+   {
+   padding:0px;
+         width:140px;
+         height:140px;
+         background-color:#FFCCFF;
+         font-family:Times New Roman;
+         font-size:36pt;
+         text-align:center;
+         border-style:groove;
+         float:right;
+         -webkit-border-top-left-radius:70px;
+         -webkit-border-top-right-radius:70px;
+         -webkit-border-bottom-left-radius:70px;
+         -webkit-border-bottom-right-radius:70px;
+         border-top-left-radius:70px;
+         border-top-right-radius:70px;
+         border-bottom-left-radius:70px;
+         border-bottom-right-radius:70px;
+
+}
+
+</style>
+  <script type="text/javascript">
+  var team = [0,0]
+  var score = function(teamnum,n) { team[teamnum] += n;
+     document.getElementById("Button" + teamnum).value= team[teamnum]+"";}
+  var team0minus = function(e) { e.preventDefault(); document.getElementById("Button0").value=--team[0]+"";}
+  var team1minus = function(e) { e.preventDefault(); document.getElementById("Button1").value=--team[1]+"";}
+  </script>
+</head>
+<body>
+  <input type="button" value="0" id="Button0" onclick="score(0,1);" 
+      ></input>
+  <input type="button" value="0" id="Button1" onclick="score(1,1);"
+    ></input>
+<script src="Tocca.min.js" ></script>
+<script>
+   document.getElementById("Button1").addEventListener('swipedown',team1minus);
+   document.getElementById("Button0").addEventListener('swipedown',team0minus);
+</script>
+</body></html>
